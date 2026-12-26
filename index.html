@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Chennai 3D Street Runner</title>
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="stat-pill">
+          <span class="label">SCORE</span>
+          <span id="score-val" class="value">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="label">BEST</span>
+          <span id="best-val" class="value">0</span>
+        </div>
+        <button id="pause-btn" class="icon-btn" aria-label="Pause">⏸</button>
+      </div>
+
+      <div class="hud-controls">
+        <button id="map-mode-btn" class="chip-btn">🗺️ Street</button>
+        <span id="route-badge" class="chip-badge">Anna Salai</span>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="turbo-wrap">
+          <div class="turbo-bar-bg">
+            <div id="turbo-fill" class="turbo-bar-fill"></div>
+          </div>
+          <button id="turbo-btn" class="turbo-btn" disabled>☕ COFFEE TURBO</button>
+        </div>
+      </div>
+
+      <div id="toast" class="toast"></div>
+    </div>
+
+    <!-- Start Overlay -->
+    <div id="start-overlay" class="overlay">
+      <div class="card">
+        <div class="tag">LIVE CHENNAI 3D MAP</div>
+        <h1>Chennai Street Runner</h1>
+        <p class="subtitle">Swipe or use Arrow/WASD keys to weave through Chennai traffic.</p>
+
+        <div class="route-grid" id="route-grid"></div>
+
+        <button id="start-btn" class="primary-btn">START RUN</button>
+        <p class="hint">
+          Left/Right: Switch Lanes • Up/Space: Jump • Down: Slide • Double-Tap: Turbo
+        </p>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="card">
+        <h2>Paused</h2>
+        <button id="resume-btn" class="primary-btn">RESUME</button>
+        <button id="restart-pause-btn" class="secondary-btn">RESTART</button>
+        <button id="menu-pause-btn" class="secondary-btn">CHANGE ROUTE</button>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="gameover-overlay" class="overlay hidden">
+      <div class="card">
+        <div class="tag danger">WIPEOUT!</div>
+        <h2 id="gameover-reason">Hit an Obstacle</h2>
+        <div class="summary-row">
+          <div>
+            <span class="label">SCORE</span>
+            <strong id="final-score">0</strong>
+          </div>
+          <div>
+            <span class="label">DISTANCE</span>
+            <strong id="final-dist">0 m</strong>
+          </div>
+          <div>
+            <span class="label">BEST</span>
+            <strong id="final-best">0</strong>
+          </div>
+        </div>
+        <button id="retry-btn" class="primary-btn">RUN AGAIN</button>
+        <button id="menu-over-btn" class="secondary-btn">CHANGE ROUTE</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
